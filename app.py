@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request, flash, redirect, url_for
+from flask import send_from_directory
 import os
 import resend
 
@@ -120,6 +121,14 @@ APPS = [
         "ios_link": "https://apps.akashpaswan.com/"   # Web app hai toh iOS nahi hai
     }
 ]
+
+@app.route('/sitemap.xml')
+def sitemap():
+    return send_from_directory('static', 'sitemap.xml', mimetype='application/xml')
+
+@app.route('/robots.txt')
+def robots():
+    return send_from_directory('static', 'robots.txt', mimetype='text/plain')
 
 @app.route('/')
 def home():
