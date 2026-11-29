@@ -6,7 +6,7 @@ import resend
 app = Flask(__name__)
 app.secret_key = 'super_secret_key' # Flash messages ke liye zaroori hai
 resend.api_key = os.environ.get("RESEND_API_KEY")
-# Aapka Resume Data
+# Resume Data
 RESUME = {
     "name": "Akash Kumar Paswan",
     "title": "Electronic Engineer | Robotics | Programmer | AI/ML | QA",
@@ -118,7 +118,7 @@ APPS = [
         "desc": "Developed a Python-based web application for manufacturing quality analysis, production monitoring, defect tracking, and shift-wise performance dashboards.",
         "tech": ["Python", "Streamlit", "Pandas", "Plotly", "Excel", "Data Analytics"],
         "apk_link": "https://apps.akashpaswan.com/",  # Web app hai toh APK nahi hai
-        "ios_link": "https://apps.akashpaswan.com/"   # Web app hai toh iOS nahi hai
+        # "ios_link": "https://apps.akashpaswan.com/"   # Web app hai toh iOS nahi hai
     }
 ]
 
