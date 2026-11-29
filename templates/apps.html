@@ -12,26 +12,31 @@
             {% for t in a.tech %}<span class="tag">{{ t }}</span>{% endfor %}
         </div>
 
-        <!-- Download Buttons (Sirf tab dikhenge jab link hoga) -->
+        <!-- Buttons (Condition ke hisaab se change honge) -->
         <div class="app-links">
-            {% if a.apk_link %}
-            <a href="{{ a.apk_link }}" target="_blank" class="btn-download android-btn">
-                <i class="fab fa-android"></i> Download APK
-            </a>
-            {% endif %}
 
-            {% if a.ios_link %}
-            <a href="{{ a.ios_link }}" target="_blank" class="btn-download ios-btn">
-                <i class="fab fa-apple"></i> iOS Link
-            </a>
+            <!-- Agar Mobile App hai -->
+            {% if a.type == 'mobile' %}
+                {% if a.apk_link %}
+                <a href="{{ a.apk_link }}" target="_blank" class="btn-download android-btn">
+                    <i class="fab fa-android"></i> Download APK
+                </a>
+                {% endif %}
+
+                {% if a.ios_link %}
+                <a href="{{ a.ios_link }}" target="_blank" class="btn-download ios-btn">
+                    <i class="fab fa-apple"></i> iOS Link
+                </a>
+                {% endif %}
+
+            <!-- Agar Web App hai  -->
+            {% elif a.type == 'web' %}
+                {% if a.apk_link %}
+                <a href="{{ a.apk_link }}" target="_blank" class="btn-download web-btn">
+                    <i class="fas fa-rocket"></i> Launch Web App
+                </a>
+                {% endif %}
             {% endif %}
-        {% elif a.type == 'web' %}
-            {% if a.apk_link %}
-            <a href="{{ a.apk_link }}" target="_blank" class="btn-download android-btn">
-                <i class="fas fa-rocket"></i> Launch Web App
-            </a>
-            {% endif %}
-        {% endif %}
 
         </div>
     </div>
