@@ -16,7 +16,7 @@
         <div class="app-links">
             {% if a.apk_link %}
             <a href="{{ a.apk_link }}" target="_blank" class="btn-download android-btn">
-                <i class="fas fa-rocket"></i> Launch Web App
+                <i class="fab fa-android"></i> Download APK
             </a>
             {% endif %}
 
@@ -25,6 +25,14 @@
                 <i class="fab fa-apple"></i> iOS Link
             </a>
             {% endif %}
+        {% elif a.type == 'web' %}
+            {% if a.apk_link %}
+            <a href="{{ a.apk_link }}" target="_blank" class="btn-download android-btn">
+                <i class="fas fa-rocket"></i> Launch Web App
+            </a>
+            {% endif %}
+        {% endif %}
+
         </div>
     </div>
     {% endfor %}

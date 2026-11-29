@@ -103,15 +103,15 @@ PROJECTS = [
 
 ]
 
-# Aapki App
-# Aapki Apps
+
 APPS = [
     {
         "name": "EMPTX (Employee Management & Performance Tracking App)", # Ya apni nayi app ka naam
         "desc": "Developed an Android and iOS app for employee management, attendance tracking, and KPI-based performance monitoring.",
         "tech": ["Flutter", "Android", "iOS", "Dart"],
         "apk_link": "/static/emptX.apk",       # Yahan apni APK file ka naam dalein
-        "ios_link": "/static/emptX.apk" # Yahan iOS ka link dalein
+        "ios_link": "/static/emptX.apk", # Yahan iOS ka link dalein
+        "type": "app"
     },
     {
         "name": "Smart QA Toolkit (Quality Analytics & Monitoring Web App)",
@@ -119,6 +119,7 @@ APPS = [
         "tech": ["Python", "Streamlit", "Pandas", "Plotly", "Excel", "Data Analytics"],
         "apk_link": "https://apps.akashpaswan.com/",  # Web app hai toh APK nahi hai
         # "ios_link": "https://apps.akashpaswan.com/"   # Web app hai toh iOS nahi hai
+        "type": "web"
     }
 ]
 
