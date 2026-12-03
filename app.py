@@ -26,43 +26,61 @@ RESUME = {
         "Leadership": "Manpower Planning, Team Handling, Operator Training, Cross-Functional Coordination"
     },
     "experience": [
-        {
-            "role": "Asst. Team Leader - Quality Assurance",
-            "company": "ATL Battery Technology Pvt. Ltd., Bawal",
-            "duration": "Aug 2024 - Present",
-            "points": [
-            "Manage daily manpower planning, assign tasks to operators, and ensure smooth operation across all production lines.",
-            "Manage shifts according to production plans to achieve daily production targets.",
-            "Conduct CFT alignment and coordinate with concerned departments to resolve quality and process issues.",
-            "Take immediate Block Action whenever defects or abnormalities are detected to prevent defective cells from moving further in the process.",
-            "Handle customer audits at internal plants and ensure timely closure of identified issues.",
-            "Train and guide operators to improve defect identification skills and ensure compliance with standard work procedures.",
-            "Conduct daily line audits and inspections to verify compliance with SOPs and process parameters.",
-            "Prepare Prime Yield defect reports and analysis charts to monitor trends and identify improvement areas.",
-            "Conduct IPQC process audits to ensure compliance with SOPs, control plans, and quality standards.",
-            "Perform machine audits to verify equipment conditions, calibration status, and process readiness.",
-            "Verify critical process parameters through SPC, MES, and machine parameter monitoring to ensure product quality and process stability.",
-            "Monitor SPC charts and investigate abnormal trends to prevent potential quality issues.",
-            "Perform rework audits and verify reworked materials before releasing them for production.",
-            "Support New Product Introduction (NPI) activities and ensure smooth transition from NPI to Mass Production (MP).",
-            "Conduct First Article Inspection (FAI) and process validation during model changeovers.",
-            "Verify instrument calibration status and conduct daily instrument spot checks.",
-            "Conduct 5S audits and ensure compliance with workplace organization standards.",
-            "Review MRB status, dynamic sampling, material hold/release, and segregation activities.",
-            "Track NCRs and ODS issues and follow up with responsible departments for timely closure.",
-            "Prepare daily quality reports, shift handover reports, and KPI monitoring reports.",
-            "Coordinate with Production, ME, PE, and QA teams for root cause analysis and corrective actions.",
-            "Participate in internal audits, risk management activities, and quality improvement projects."
-            ]
-        },
+
         {
             "role": "Self-Employed (Freelance Electronics Projects)",
             "company": "Freelance",
             "duration": "2022 - 2024",
             "points": [
-                "Worked independently on electronics-based automation and robotics projects.",
-                "Designed custom PCBs and troubleshooting electronic circuits.",
-                "Assisted local clients in developing prototype systems using embedded platforms."
+                "Independently developed electronics-based automation, robotics, and embedded systems projects.",
+                "Designed custom Printed Circuit Boards (PCBs) and developed electronic circuits for various applications.",
+                "Worked with Arduino, ESP32, and ESP8266 microcontrollers for embedded system development.",
+                "Programmed microcontrollers using Embedded C/C++ for hardware control and automation.",
+                "Integrated sensors, actuators, motors, and control modules into prototype systems.",
+                "Developed IoT-based prototypes with wireless communication and remote monitoring capabilities.",
+                "Built Python-based applications and automation scripts for technical applications.",
+                "Developed web-based applications and interactive dashboards using Python, Flask, and Streamlit.",
+                "Integrated electronic hardware with software applications for real-time data monitoring and control.",
+                "Performed circuit debugging, hardware troubleshooting, software testing, and functional validation.",
+                "Used Python libraries such as NumPy and Pandas for data processing and analysis.",
+                "Managed project development independently, from requirement analysis and design to prototyping, testing, and implementation."
+            ]
+        },
+        {
+            "role": "Assistant Team Leader - FQC/OQC",
+            "company": "ATL Battery Technology Pvt. Ltd., Bawal, Haryana",
+            "duration": "August 2024 - October 2025",
+            "points": [
+                "Managed daily manpower planning, assigned tasks to operators, and ensured smooth production line operations.",
+                "Managed shift activities according to production plans to achieve daily production targets.",
+                "Conducted Cross-Functional Team (CFT) alignment and coordinated with concerned departments to resolve issues.",
+                "Implemented immediate Block Actions whenever defects or abnormalities were detected to prevent defective cells from moving further in the process.",
+                "Handled customer audits at internal plants and coordinated timely closure of identified issues.",
+                "Trained and guided operators to improve defect identification and ensure compliance with standard work procedures.",
+                "Conducted daily line audits and inspections to verify compliance with SOPs and process parameters.",
+                "Prepared Prime Yield defect reports and analysis charts to monitor trends and identify improvement areas."
+            ]
+        },
+        {
+            "role": "Assistant Team Leader - IPQC",
+            "company": "ATL Battery Technology Pvt. Ltd., Bawal, Haryana",
+            "duration": "November 2025 - Present",
+            "points": [
+                "Conduct IPQC process audits to ensure compliance with SOPs, control plans, and quality standards.",
+                "Perform machine audits to verify equipment condition, calibration status, and process readiness.",
+                "Verify critical process parameters through SPC, MES, and machine parameter monitoring to ensure product quality and process stability.",
+                "Monitor Statistical Process Control (SPC) charts and investigate abnormal trends to prevent potential quality issues.",
+                "Conduct rework audits and verify reworked materials before releasing them for production.",
+                "Support New Product Introduction (NPI) activities and ensure a smooth transition from NPI to Mass Production (MP).",
+                "Perform First Article Inspection (FAI) and process validation during model changeovers.",
+                "Verify instrument calibration status and conduct daily instrument spot checks.",
+                "Monitor electrolyte replacement activities, water content, and chemical change records.",
+                "Conduct 5S audits and ensure compliance with workplace organization standards.",
+                "Review MRB status, dynamic sampling, material hold/release, and segregation activities.",
+                "Track NCRs and ODS issues and follow up with responsible departments for timely closure.",
+                "Prepare daily quality reports, shift handover reports, and KPI monitoring reports.",
+                "Coordinate with Production, ME, PE, and QA teams for root cause analysis and corrective actions.",
+                "Participate in internal audits, risk management activities, and continuous quality improvement projects."
             ]
         }
     ]
