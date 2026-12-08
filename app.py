@@ -30,7 +30,7 @@ RESUME = {
         {
             "role": "Self-Employed (Freelance Electronics Projects)",
             "company": "Freelance",
-            "duration": "2022 - Present | Project-Based",
+            "duration": "2023 - Present | Project-Based",
             "points": [
                 "Independently developed electronics-based automation, robotics, and embedded systems projects.",
                 "Designed custom Printed Circuit Boards (PCBs) and developed electronic circuits for various applications.",
