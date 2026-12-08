@@ -967,7 +967,10 @@ h2 {
 }
 
 .view-all-btn {
+    display: flex;
+    justify-content: center;
     text-align: center;
+    height: 200px;
 }
 
 /* Mobile Responsive for New Sections */
