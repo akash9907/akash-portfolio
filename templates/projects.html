@@ -2,12 +2,12 @@
 {% block title %}Projects - Akash{% endblock %}
 {% block content %}
 <h1>My Projects</h1>
-<div class="grid">
+<div class="grid" data-aos="zoom-in" data-aos-delay="100">
     {% for p in projects %}
-    <div class="card">
+    <div class="card" data-aos="zoom-in" data-aos-delay="200">
         <h3>{{ p.title }}</h3>
         <p>{{ p.desc }}</p>
-        <div class="tags">
+        <div class="tags" data-aos="zoom-in" data-aos-delay="300">
             {% for t in p.tech %}<span class="tag">{{ t }}</span>{% endfor %}
         </div>
     </div>
