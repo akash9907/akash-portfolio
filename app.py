@@ -86,7 +86,7 @@ RESUME = {
     ]
 }
 
-# Aapke Projects (Resume ke anusar)
+# Mere Projects
 PROJECTS = [
     {
         "title": "AI Robotic Arm",
@@ -141,6 +141,32 @@ APPS = [
     }
 ]
 
+# (Excel Templates)
+RESOURCES = [
+    {
+        "title": "Xbar-R Control Chart",
+        "desc": "Statistical Process Control (SPC) template for monitoring critical parameter automated A2, D3, D4 constant calculations and out-of-control alerts.",
+        "file_name": "Xbar-R_chart.xlsx",
+        "icon": "fas fa-chart-line",
+        "tags": ["SPC", "Quality Control", "Excel", "Statistics"]
+    },
+    {
+        "title": "Daily Quality Dashboard",
+        "desc": "Interactive quality dashboard to track NG Rate, Yield, Shift Performance, Line, and Defect Pareto with auto-updating charts.",
+        "file_name": "DailyQuality_Dashboard.xlsx",
+        "icon": "fas fa-chart-pie",
+        "tags": ["QA Dashboard", "KPI", "Pareto", "Excel"]
+    },
+    {
+        "title": "FAI Time Tracking Log",
+        "desc": "First Article Inspection (FAI) time tracker for monitoring step-wise inspection durations, machine-wise logs, and calculating total inspection time for each step.",
+        "file_name": "FAI_TimeTraker.xlsx",
+        "icon": "fas fa-stopwatch",
+        "tags": ["FAI", "Inspection", "Time Tracking", "QA"]
+    }
+]
+
+
 @app.route('/sitemap.xml')
 def sitemap():
     return send_from_directory('static', 'sitemap.xml', mimetype='application/xml')
@@ -164,6 +190,10 @@ def apps():
 @app.route('/resume')
 def resume():
     return render_template('resume.html', resume=RESUME)
+
+@app.route('/resources')
+def resources():
+    return render_template('resource.html', resource=RESOURCES)
 
 
 @app.route('/contact', methods=['GET', 'POST'])
