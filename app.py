@@ -160,7 +160,7 @@ RESOURCES = [
     {
         "title": "FAI Time Tracking Log",
         "desc": "First Article Inspection (FAI) time tracker for monitoring step-wise inspection durations, machine-wise logs, and calculating total inspection time for each step.",
-        "file_name": "FAI_TimeTraker.xlsx",
+        "file_name": "FAI_TimeTracker.xlsx",
         "icon": "fas fa-stopwatch",
         "tags": ["FAI", "Inspection", "Time Tracking", "QA"]
     }
@@ -193,8 +193,7 @@ def resume():
 
 @app.route('/resources')
 def resources():
-    return render_template('resource.html', resource=RESOURCES)
-
+    return render_template('resources.html', resource=RESOURCES)
 
 @app.route('/contact', methods=['GET', 'POST'])
 def contact():
