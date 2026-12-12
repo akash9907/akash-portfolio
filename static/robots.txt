@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://www.akashpaswan.com/sitemap.xml
+Sitemap: https://akashpaswan.com/sitemap.xml

@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.akashpaswan.com/</loc>
+    <loc>https://akashpaswan.com/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.akashpaswan.com/projects</loc>
+    <loc>https://akashpaswan.com/projects</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.akashpaswan.com/apps</loc>
+    <loc>https://akashpaswan.com/apps</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.akashpaswan.com/resume</loc>
+    <loc>https://akashpaswan.com/resume</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.akashpaswan.com/resources</loc>
+    <loc>https://akashpaswan.com/resources</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.akashpaswan.com/contact</loc>
+    <loc>https://akashpaswan.com/contact</loc>
     <priority>0.5</priority>
   </url>
 </urlset>
