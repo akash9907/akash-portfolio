@@ -193,7 +193,7 @@ def resume():
 
 @app.route('/resources')
 def resources():
-    return render_template('resources.html', resource=RESOURCES)
+    return render_template('resources.html', resources=RESOURCES)
 
 @app.route('/contact', methods=['GET', 'POST'])
 def contact():
