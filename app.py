@@ -90,32 +90,32 @@ RESUME = {
 PROJECTS = [
     {
         "title": "AI Robotic Arm",
-        "desc": "Developed an AI-powered robotic arm for precise object manipulation and recognition.",
+        "desc": "A smart robotic arm that uses Artificial Intelligence to reads human hand movements or poses using computer vision or motion sensors and translates them into joint angles, end-effector positions, or speed commands for a robotic arm.",
         "tech": ["Python", "AI/ML", "Robotics", "Embedded"]
     },
     {
         "title": "3D Printer",
-        "desc": "Designed and built a compact 3D printer with high print quality and speed for prototyping purposes.",
+        "desc": "A custom-built 3D printer that creates physical objects from plastic. It is small in size but prints fast and with good detail.",
         "tech": ["Hardware", "3D Printing", "CAD"]
     },
     {
         "title": "IoT Home Automation",
-        "desc": "Developed an IoT-based system to automate home devices for convenience and energy efficiency.",
+        "desc": "A smart home system that lets you control your home appliances (like lights and fans) using your mobile phone over the internet, saving electricity.",
         "tech": ["IoT", "ESP32/ESP8266", "C"]
     },
     {
         "title": "Bots (Line Follower, Obstacle Avoidance, Mobile Controlled)",
-        "desc": "Engineered robots with smart sensors for autonomous navigation and versatile remote operation.",
+        "desc": "Built several small robots that can follow a black line, detect and avoid obstacles in their path, or be driven remotely using a mobile phone.",
         "tech": ["Robotics", "Sensors", "Microcontrollers"]
     },
     {
         "title": "EMPTX (Employee Performance & Attendance Tracking App)",
-        "desc": "Developed an Android app for employee management, attendance tracking, and KPI-based performance monitoring.",
+        "desc": "A mobile app that helps managers track employee attendance, check their daily work performance, and daily KPI monitoring.",
         "tech": ["Flutter", "Android", "Dart"]
     },
     {
         "title": "Smart QA Toolkit (Quality Analytics & Monitoring Web App)",
-        "desc": "Developed a Python-based web application for manufacturing quality analysis, production monitoring, defect tracking, and shift-wise performance dashboards.",
+        "desc": "Developed a Python-based web application for quality analysis, production monitoring, defect tracking, and shift-wise performance dashboards.",
         "tech": ["Python", "Streamlit", "Pandas", "Plotly", "Excel", "Data Analytics"]
     }
 
@@ -145,21 +145,21 @@ APPS = [
 RESOURCES = [
     {
         "title": "Xbar-R Control Chart",
-        "desc": "Statistical Process Control (SPC) template for monitoring critical parameter automated A2, D3, D4 constant calculations and out-of-control alerts.",
+        "desc": "An easy-to-use template to check if your product dimensions (like cell width, thickness etc) are stable. Just enter your readings, and the sheet will automatically create a graph to show if the process is going out of control.",
         "file_name": "Xbar-R_chart.xlsx",
         "icon": "fas fa-chart-line",
         "tags": ["SPC", "Quality Control", "Excel", "Statistics"]
     },
     {
         "title": "Daily Quality Dashboard",
-        "desc": "Interactive quality dashboard to track NG Rate, Yield, Shift Performance, Line, and Defect Pareto with auto-updating charts.",
+        "desc": "Interactive quality dashboard to track how many units were produced, how many were rejected (NG), and who had the highest defects, all shown in easy charts.",
         "file_name": "DailyQuality_Dashboard.xlsx",
         "icon": "fas fa-chart-pie",
         "tags": ["QA Dashboard", "KPI", "Pareto", "Excel"]
     },
     {
         "title": "FAI Time Tracking Log",
-        "desc": "First Article Inspection (FAI) time tracker for monitoring step-wise inspection durations, machine-wise logs, and calculating total inspection time for each step.",
+        "desc": "A simple timer tracker for First Article Inspections(FAI). Just enter your start and end times. It will automatically calculate exactly how many minutes each inspection step took.",
         "file_name": "FAI_TimeTracker.xlsx",
         "icon": "fas fa-stopwatch",
         "tags": ["FAI", "Inspection", "Time Tracking", "QA"]
