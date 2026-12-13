@@ -13,7 +13,8 @@ html {
 }
 
 body {
-    background-color: #020617;
+    /*background-color: #020617;*/
+    background-color: #0B132B;
     color: #ffffff;
     overflow-x: hidden;
     min-height: 100vh;
