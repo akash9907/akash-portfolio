@@ -212,7 +212,7 @@ def generate_5a():
     data = request.form.to_dict()
     print("5A Report Data:", data)
     flash("5A Report generated successfully!", "success")
-    return redirect(url_for('5A_report'))
+    return redirect(url_for('report_5A'))
 
 @app.route('/contact', methods=['GET', 'POST'])
 def contact():
