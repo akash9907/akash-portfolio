@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, flash, redirect, url_for
 from flask import send_from_directory
 import os
 import resend
+import base64
 
 app = Flask(__name__)
 app.secret_key = 'super_secret_key' # Flash messages ke liye zaroori hai
@@ -207,12 +208,28 @@ def resources():
 def report_5A():
     return render_template('5A_report.html')
 
+app.config['MAX_CONTENT_LENGTH'] = 25 * 1024 * 1024   # total upload 25 MB se zyada nahi
+
+SECTIONS = ["problem", "block", "failure", "corrective", "preventive", "systematic"]
+
 @app.route('/generate-5A', methods=['POST'])
 def generate_5a():
     data = request.form.to_dict()
-    print("5A Report Data:", data)
-    flash("5A Report generated successfully!", "success")
-    return redirect(url_for('report_5A'))
+    photos = {}
+    for key in SECTIONS:
+        photos[key] = []
+        for f in request.files.getlist(key + "_photos"):
+
+            if f.filename == "":
+                continue
+
+            if f.mimetype not in ("image/jpeg", "image/png", "image/webp"):
+                continue
+            raw = f.read()                                  # bytes (sirf ek baar padho)
+            text = base64.b64encode(raw).decode("utf-8")    # bytes -> text
+            photos[key].append("data:" + f.mimetype + ";base64," + text)
+    print("DEBUG counts:", {k: len(v) for k, v in photos.items()})
+    return render_template('5A_result.html', data=data, photos=photos)
 
 @app.route('/contact', methods=['GET', 'POST'])
 def contact():

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5A Report - {{ data.line }} {{ data.report_date }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/5A_report.css') }}">
+<style>
+.val{margin:0;min-height:24px;padding:4px 0;border-bottom:1px solid var(--rule);white-space:pre-wrap}
+.thumb.big{width:220px;height:165px}
+</style>
+</head>
+<body>
+{% set sections = [("problem","Problem description"),("block","Block action"),("failure","Failure action"),("corrective","Corrective action"),("preventive","Preventive action"),("systematic","Systematic action")] %}
+<div class="sheet">
+  <div class="top">
+    <div><h1>5A Report</h1><p>Block, failure, corrective, preventive and systematic action</p></div>
+    <div class="doc">Quality Assurance Department</div>
+  </div>
+
+  <div class="grid">
+    {% for label, key in [("Date","report_date"),("Shift","shift"),("Line / machine","line"),("Area","area"),("Model","model"),("Defect name","defect"),("Defect level","defect_level"),("Defect quantity","qty")] %}
+    <div><label>{{ label }}</label><p class="val">{{ data[key] }}</p></div>
+    {% endfor %}
+  </div>
+
+  {% for key, title in sections %}
+  <section class="sec">
+    <h2><i>{{ "!" if key == "problem" else loop.index0 }}</i>{{ title }}</h2>
+    <div class="body">
+      <div class="full">
+        <label>{{ "Description" if key == "problem" else "Action taken" }}</label>
+        <p class="val">{{ data[key ~ "_action"] }}</p>
+      </div>
+      {% if key != "problem" %}
+      <div><label>Responsible</label><p class="val">{{ data[key ~ "_resp"] }}</p></div>
+      <div><label>Target date</label><p class="val">{{ data[key ~ "_date"] }}</p></div>
+      <div><label>Status</label><p class="val">{{ data[key ~ "_status"] }}</p></div>
+      {% endif %}
+      {% if photos[key] %}
+      <div class="full">
+        <label>Evidence photos</label>
+        <div class="thumbs">
+          {% for p in photos[key] %}
+          <div class="thumb big"><img src="{{ p }}" alt="Evidence photo {{ loop.index }}"></div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+  {% endfor %}
+
+  <div class="sign">
+    <div><p class="val">{{ data.prepared_by }}</p><label>Prepared by ({{ data.prepared_date }})</label></div>
+    <div><p class="val">{{ data.reviewed_by }}</p><label>Reviewed by ({{ data.reviewed_date }})</label></div>
+    <div><p class="val">{{ data.approved_by }}</p><label>Approved by ({{ data.approved_date }})</label></div>
+  </div>
+
+  <div class="bar">
+    <button type="button" class="btn" onclick="location.href='{{ url_for('report_5A') }}'">New report</button>
+    <button type="button" class="btn main" onclick="window.print()">Print or save as PDF</button>
+  </div>
+</div>
+</body>
+</html>
