@@ -209,7 +209,6 @@ def report_5a():
 
 @app.route('/generate-5a', methods=['POST'])
 def generate_5a():
-    # Form ka data receive karein
     data = request.form.to_dict()
     print("5A Report Data:", data)
     flash("5A Report generated successfully!", "success")
