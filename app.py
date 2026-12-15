@@ -205,7 +205,15 @@ def resources():
 
 @app.route('/5a-report')
 def report_5a():
-    return render_template('report_5a.html')
+    return render_template('report_5A.html')
+
+@app.route('/generate-5a', methods=['POST'])
+def generate_5a():
+    # Form ka data receive karein
+    data = request.form.to_dict()
+    print("5A Report Data:", data)
+    flash("5A Report generated successfully!", "success")
+    return redirect(url_for('report_5a'))
 
 @app.route('/contact', methods=['GET', 'POST'])
 def contact():
