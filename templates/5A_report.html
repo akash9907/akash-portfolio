@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>5A Report</title>
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/report_5a.css') }}">
+</head>
+<body>
+<form class="sheet" method="post" action="/generate-5a" enctype="multipart/form-data">
+
+  <div class="top">
+    <div>
+      <h1>5A Report</h1>
+      <p>Block, failure, corrective, preventive and systematic action</p>
+    </div>
+    <div class="doc">Quality Assurance Department</div>
+  </div>
+
+  <nav class="flow noprint" aria-label="5A sections">
+    <a href="#block">1 Block</a><a href="#failure">2 Failure</a><a href="#corrective">3 Corrective</a><a href="#preventive">4 Preventive</a><a href="#systematic">5 Systematic</a>
+  </nav>
+
+  <div class="grid" id="hdr"></div>
+  <div id="secs"></div>
+
+  <div class="sign">
+    <div><input name="prepared_by" placeholder="Name"><label>Prepared by (date)</label><input type="date" name="prepared_date"></div>
+    <div><input name="reviewed_by" placeholder="Name"><label>Reviewed by (date)</label><input type="date" name="reviewed_date"></div>
+    <div><input name="approved_by" placeholder="Name"><label>Approved by (date)</label><input type="date" name="approved_date"></div>
+  </div>
+
+  <div class="bar">
+    <button type="button" class="btn" onclick="window.print()">Print or save as PDF</button>
+    <button type="submit" class="btn main">Generate report</button>
+  </div>
+</form>
+
+<script>
+// Header fields (Updated as per your request)
+const HEADER = [
+  ["report_date","Date","date"],
+  ["shift","Shift"],
+  ["line","Line / machine"],
+  ["area","Area"],
+  ["model","Model"],
+  ["defect","Defect name"],
+  ["defect_level","Defect Level"],
+  ["qty","Defect quantity","number"]
+];
+
+// Sections: [key, title, hint, isProblem]
+const SECTIONS = [
+  ["problem","Problem description","",true],
+  ["block","Block action",""],
+  ["failure","Failure action",""],
+  ["corrective","Corrective action",""],
+  ["preventive","Preventive action",""],
+  ["systematic","Systematic action",""]
+];
+
+document.getElementById("hdr").innerHTML = HEADER.map(([n,l,t="text"]) =>
+  `<div><label for="${n}">${l}</label><input id="${n}" name="${n}" type="${t}"></div>`).join("");
+
+document.getElementById("secs").innerHTML = SECTIONS.map(([k,t,hint,isProblem],i) => `
+  <section class="sec" id="${k}">
+    <h2><i>${isProblem ? "!" : i}</i>${t}</h2>
+    <div class="body">
+      <div class="full">
+        <label for="${k}_action">${isProblem ? "Description" : "Action taken"}</label>
+        <textarea id="${k}_action" name="${k}_action" placeholder="${hint}"></textarea>
+      </div>
+      ${isProblem ? "" : `
+      <div><label for="${k}_resp">Responsible</label><input id="${k}_resp" name="${k}_resp"></div>
+      <div><label for="${k}_date">Target date</label><input id="${k}_date" name="${k}_date" type="date"></div>
+      <div><label for="${k}_status">Status</label>
+        <select id="${k}_status" name="${k}_status"><option>Open</option><option>In progress</option><option>Closed</option></select></div>`}
+      <div class="full ev">
+        <label for="${k}_photos">Evidence photos</label>
+        <input class="noprint" id="${k}_photos" name="${k}_photos" type="file" accept="image/*" multiple>
+        <div class="thumbs"></div>
+      </div>
+    </div>
+  </section>`).join("");
+
+// Photo evidence logic remains same
+document.querySelectorAll(".ev").forEach(ev => {
+  const input = ev.querySelector("input"), box = ev.querySelector(".thumbs"), kept = new DataTransfer();
+  function draw() {
+    box.innerHTML = "";
+    [...kept.files].forEach((file, i) => {
+      const d = document.createElement("div");
+      d.className = "thumb";
+      d.innerHTML = `<img src="${URL.createObjectURL(file)}" alt="Evidence photo ${i + 1}"><button type="button" class="noprint" aria-label="Remove photo">&times;</button>`;
+      d.querySelector("button").onclick = () => {
+        const rest = [...kept.files].filter((_, j) => j !== i);
+        kept.items.clear();
+        rest.forEach(f => kept.items.add(f));
+        input.files = kept.files;
+        draw();
+      };
+      box.appendChild(d);
+    });
+  }
+  input.addEventListener("change", () => {
+    [...input.files].forEach(f => kept.items.add(f));
+    input.files = kept.files;
+    draw();
+  });
+});
+</script>
+</body>
+</html>
