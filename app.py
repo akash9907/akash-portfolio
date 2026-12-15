@@ -168,7 +168,7 @@ RESOURCES = [
         "title": "5A Report Generator",
         "desc": "Create a 5A report (Block, Failure, Corrective, Preventive, Systematic). Just fill in the details, attach photos, and print or save as PDF.",
         "file_name": None,  # Excel nahi hai
-        "url": "/5a-report",  # Link to the tool
+        "url": "/5A-report",  # Link to the tool
         "icon": "fas fa-clipboard-check",
         "tags": ["5A Report", "QA Form", "Web Tool", "PDF"]
     }
@@ -203,11 +203,11 @@ def resume():
 def resources():
     return render_template('resources.html', resources=RESOURCES)
 
-@app.route('/5a-report')
-def report_5a():
+@app.route('/5A-report')
+def report_5A():
     return render_template('report_5A.html')
 
-@app.route('/generate-5a', methods=['POST'])
+@app.route('/generate-5A', methods=['POST'])
 def generate_5a():
     data = request.form.to_dict()
     print("5A Report Data:", data)
