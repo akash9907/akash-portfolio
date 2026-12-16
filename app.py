@@ -122,12 +122,21 @@ PROJECTS = [
 
 ]
 
+SURVEY = [
+    {
+        "title": "How Do You Spend Your Free Time? (Survey)",
+        "desc": "A quick 3-minute survey to understand how people spend their free time and which apps they use. Just answer 10 simple questions. Your response will help in building better solutions for daily life.",
+        "link": "https://docs.google.com/forms/d/e/1FAIpQLSc4yDiir-HdXn_lwW4UHd6nV6BxHyl00lW8iCApNplo_zePGA/viewform?usp=header",
+        "icon": "fas fa-clipboard-list",
+        "tags": ["Survey", "Free Time", "Research", "Google Form"]
+    }
+]
 
 APPS = [
     {
         "name": "EMPTX (Employee Management & Performance Tracking App)", # Ya apni nayi app ka naam
         "desc": "Developed an Android and iOS app for employee management, attendance tracking, and KPI-based performance monitoring.",
-        "tech": ["Flutter", "Android", "iOS", "Dart"],
+        "tags": ["Flutter", "Android", "iOS", "Dart"],
         "apk_link": "/static/emptX.apk",       # Yahan apni APK file ka naam dalein
         "ios_link": "/static/emptX.apk", # Yahan iOS ka link dalein
         "type": "app"
@@ -194,6 +203,10 @@ def robots():
 @app.route('/')
 def home():
     return render_template('index.html')
+
+@app.route('/survey')
+def survey():
+    return render_template('survey.html', survey=SURVEY)
 
 @app.route('/projects')
 def projects():

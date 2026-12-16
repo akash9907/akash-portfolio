@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Survey - Akash{% endblock %}
+{% block content %}
+<div class="main-content">
+    <h1>Quick Survey</h1>
+    <p style="text-align: center; color: #94a3b8; margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto;">
+        Aapka feedback mere liye bohot important hai. Please take a few minutes to fill this survey.
+    </p>
+
+    <div class="grid">
+        {% for s in survey %}
+        <div class="card project-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+                <div style="font-size: 2rem; color: #38bdf8; margin-bottom: 15px;">
+                    <i class="{{ s.icon }}"></i>
+                </div>
+                <h3>{{ s.title }}</h3>
+                <p>{{ s.desc }}</p>
+                <div class="tags">
+                    {% for tag in s.tags %}
+                    <span class="tag">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div style="margin-top: 25px;">
+                <!-- Button: Click karne par Google Form khulega -->
+                <a href="{{ s.link }}" target="_blank" class="btn-download android-btn" style="width: 100%; justify-content: center; border-radius: 8px; padding: 12px;">
+                    <i class="fas fa-poll"></i> Start Survey
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
