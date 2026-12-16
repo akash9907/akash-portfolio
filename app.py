@@ -145,6 +145,13 @@ APPS = [
 # (Excel Templates)
 RESOURCES = [
     {
+        "title": "Cpk Report (Process Capability)",
+        "desc": "A smart template to check if your process is capable of meeting specifications (LSL & USL). Just enter 32 actual measurements, and it will automatically calculate Mean, Standard Deviation, Cp, Cpk, and tell you if the process is capable or needs improvement.",
+        "file_name": "CPK_Report.xlsx",
+        "icon": "fas fa-chart-area",
+        "tags": ["Cpk", "Process Capability", "SPC", "Excel"]
+    },
+    {
         "title": "Xbar-R Control Chart",
         "desc": "An easy-to-use template to check if your product dimensions (like cell width, thickness etc) are stable. Just enter your readings, and the sheet will automatically create a graph to show if the process is going out of control.",
         "file_name": "Xbar-R_chart.xlsx",
