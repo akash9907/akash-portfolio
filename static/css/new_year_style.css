@@ -472,3 +472,34 @@ body {
 #newYearScreen.active {
     display: flex;
 }
+
+/* Fireworks always stay in background */
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* New Year content stays above fireworks */
+
+#newYearScreen {
+    position: relative;
+    z-index: 2;
+}
+
+/* Text readability */
+
+#newYearScreen h1,
+#newYearScreen h2,
+#newYearScreen h3,
+#newYearScreen p,
+#newYearScreen .year,
+#newYearScreen .core-values,
+#newYearScreen button {
+    position: relative;
+    z-index: 2;
+}
