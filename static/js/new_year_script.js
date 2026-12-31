@@ -76,10 +76,8 @@ function showScreen(screen) {
 const fireworkColors = [
     "#FFD700",
     "#00BFFF",
-    "#FF00FF",
     "#FF4444",
     "#FFFFFF",
-    "#FFA500",
     "#7CFC00"
 ];
 
