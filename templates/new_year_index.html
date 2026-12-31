@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>New Year Magic 2027</title>
+
+    <link rel="stylesheet" href="static/css/new_year_style.css">
+</head>
+
+<body>
+
+    <!-- FIREWORKS BACKGROUND -->
+    <canvas id="fireworks"></canvas>
+
+    <!-- SCREEN 1: START -->
+    <section id="startScreen" class="screen active">
+
+        <p>✨ A SPECIAL CELEBRATION ✨</p>
+
+        <h1>Something Magical<br>Is Waiting For You</h1>
+
+        <button id="startBtn">
+            START THE SURPRISE 🚀
+        </button>
+
+    </section>
+
+
+    <!-- SCREEN 2: COUNTDOWN -->
+    <section id="countdownScreen" class="screen">
+
+        <p>GET READY FOR A NEW BEGINNING</p>
+
+        <div id="countdownNumber">10</div>
+
+        <h2 id="welcomeText">
+            WELCOME 2027!
+        </h2>
+
+    </section>
+
+
+    <!-- SCREEN 3: NEW YEAR -->
+    <section id="newYearScreen" class="screen">
+
+        <p>✨ A NEW BEGINNING ✨</p>
+
+        <h1>HAPPY NEW YEAR</h1>
+
+        <div class="year">2027</div>
+
+        <p class="subtitle">
+            A NEW YEAR. A NEW PURPOSE.
+        </p>
+
+        <div class="core-values">
+            <div class="value">
+                <h3>REFINE</h3>
+                <p>Har din khud ko behtar banao.</p>
+            </div>
+
+            <div class="value">
+                <h3>ENABLE</h3>
+                <p>Khud bhi aage badho, doosron ko bhi aage badhao.</p>
+            </div>
+
+            <div class="value">
+                <h3>STRIVE</h3>
+                <p>Apne goals ke liye lagataar mehnat karo.</p>
+            </div>
+
+            <div class="value">
+                <h3>INNOVATE</h3>
+                <p>Har din kuch naya socho, kuch naya create karo.</p>
+            </div>
+        </div>
+
+        <h2 class="final-tagline">MAKE 2027 YOUR YEAR! ❤️</h2>
+
+        <button id="surpriseBtn">
+            Open Your Surprise ❤️
+        </button>
+
+
+        <div id="message" class="hidden">
+
+            <h2>✨ EK NAYI SHURUAAT ✨</h2>
+
+            <p>
+                Dua hai ki 2027 tumhari life mein khushiyan,
+                success, naye opportunities aur bahut saari
+                beautiful memories lekar aaye. 🥳
+            </p>
+
+            <h3>EK BAAT HAMESHA YAAD RAKHNA </h3>
+
+            <p>
+                Tumhe kisi doosre insaan se behtar banne
+                ki zaroorat nahi hai.
+            </p>
+
+            <h2>
+                Bas har din khud ka ek behtar version banna hai.
+            </h2>
+
+            <p>
+                Kal se kuch naya seekho, apni galtiyon se
+                aage badho aur apni chhoti-chhoti achievements
+                ko celebrate karo.
+            </p>
+
+            <h3>
+                Duniya se nahi, apne kal se compete karo! 🚀
+            </h3>
+
+            <p>
+                Har din ek naya mauka hai,
+                khud ko improve karne ka.
+            </p>
+
+            <h2>Keep Smiling. Keep Growing. Keep Shining. ❤️</h2>
+
+            <p>WISHING YOU A MAGICAL NEW YEAR 2027 🎆</p>
+
+        </div>
+
+
+
+        <button id="musicBtn">
+            ⏸ Music Playing
+        </button>
+
+        <audio id="bgMusic" loop>
+            <source src="static/assets/music/new-year.mp3"
+                    type="audio/mpeg">
+        </audio>
+
+    </section>
+
+    <script src="static/js/new_year_script.js"></script>
+
+</body>
+</html>

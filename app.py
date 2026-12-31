@@ -224,6 +224,10 @@ def resume():
 def resources():
     return render_template('resources.html', resources=RESOURCES)
 
+@app.route('/new-year-2027')
+def new_year_index():
+    return render_template('new_year_index.html')
+
 @app.route('/5A_report')
 def report_5A():
     return render_template('5A_report.html')

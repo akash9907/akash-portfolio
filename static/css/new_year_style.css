@@ -1,0 +1,474 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow-x: auto;
+}
+
+.celebration {
+    text-align: center;
+    padding: 25px;
+}
+
+.welcome {
+    color: #d6ad55;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(25px, 6vw, 55px);
+    letter-spacing: 4px;
+}
+
+.year {
+    font-size: clamp(90px, 20vw, 180px);
+    font-weight: bold;
+
+    background: linear-gradient(
+        45deg,
+        #8f641c,
+        #ffe9a3,
+        #c18a26
+    );
+
+    -webkit-background-clip: text;
+    color: transparent;
+
+    text-shadow: 0 0 35px #b8863340;
+}
+
+.subtitle {
+    color: #c7bfae;
+    margin: 15px 0 30px;
+}
+
+button {
+    background: linear-gradient(45deg, #a87519, #ffdf85);
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+.hidden {
+    display: none;
+}
+
+#message {
+    color: #f5d88a;
+    margin-top: 30px;
+    line-height: 1.8;
+    font-size: 18px;
+}
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.celebration {
+    position: relative;
+    z-index: 2;
+}
+
+
+.music-control {
+    margin-top: 25px;
+}
+
+#musicBtn {
+    background: transparent;
+    color: #e8c46a;
+    border: 1px solid #c99a38;
+    padding: 12px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#musicBtn:hover {
+    background: #c99a38;
+    color: #080808;
+    box-shadow: 0 0 20px #c99a38;
+}
+
+
+#countdownScreen {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.96);
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s;
+}
+
+#countdownScreen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.countdown-label {
+    color: #d6ad55;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+#countdownNumber {
+    font-size: clamp(120px, 25vw, 220px);
+    font-weight: bold;
+    color: #ffd76a;
+    text-shadow: 0 0 35px #ffbb33;
+    animation: countdownPop 0.8s ease;
+}
+
+#welcomeText {
+    display: none;
+    color: #ffd76a;
+    font-size: clamp(30px, 7vw, 65px);
+    text-shadow: 0 0 30px #ffbb33;
+}
+
+@keyframes countdownPop {
+    0% {
+        transform: scale(1.8);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.screen {
+    position: fixed;
+    inset: 0;
+
+    display: none;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 25px;
+
+    background: #080808;
+    color: white;
+
+    z-index: 5;
+}
+
+.screen.active {
+    display: flex;
+}
+
+#startScreen p,
+#countdownScreen p {
+    color: #e8c46a;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+#startScreen h1 {
+    font-size: clamp(30px, 7vw, 60px);
+    line-height: 1.3;
+    margin-bottom: 40px;
+}
+
+#startBtn {
+    background: linear-gradient(45deg, #a87519, #ffdf85);
+    color: #080808;
+    padding: 17px 35px;
+    border: none;
+    border-radius: 35px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 25px #c99a3860;
+}
+
+#newYearScreen {
+    background: transparent;
+}
+/* Button spacing */
+
+#surpriseBtn {
+    margin-bottom: 14px;
+}
+
+#musicBtn {
+    margin-top: 4px;
+    display: inline-block;
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE DESIGN
+================================= */
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+#newYearScreen {
+    width: 100%;
+    min-height: 100vh;
+    padding: 30px 18px;
+    justify-content: center;
+}
+
+/* Heading */
+
+#newYearScreen h1 {
+    font-size: clamp(25px, 7vw, 55px);
+    letter-spacing: clamp(1px, 1vw, 4px);
+}
+
+/* 2027 text */
+
+#newYearScreen .year {
+    font-size: clamp(85px, 23vw, 180px);
+    line-height: 1.1;
+}
+
+/* Subtitle */
+
+#newYearScreen .subtitle {
+    font-size: clamp(13px, 4vw, 17px);
+    line-height: 1.6;
+    margin: 18px 0 25px;
+}
+
+/* Buttons */
+
+#newYearScreen button {
+    max-width: 100%;
+    min-height: 48px;
+    font-size: 14px;
+    padding: 14px 25px;
+}
+
+/* Surprise button spacing */
+
+#surpriseBtn {
+    margin-bottom: 14px;
+}
+
+/* Music button */
+
+#musicBtn {
+    margin-top: 4px;
+}
+
+/* Smaller mobile screens */
+
+@media (max-width: 480px) {
+
+    #newYearScreen {
+        padding: 25px 15px;
+    }
+
+    #newYearScreen h1 {
+        font-size: 27px;
+    }
+
+    #newYearScreen .year {
+        font-size: 90px;
+    }
+
+    #newYearScreen .subtitle {
+        font-size: 14px;
+    }
+
+    #newYearScreen button {
+        padding: 13px 22px;
+    }
+
+}
+
+/* Very small screens */
+
+@media (max-width: 350px) {
+
+    #newYearScreen .year {
+        font-size: 76px;
+    }
+
+    #newYearScreen h1 {
+        font-size: 23px;
+    }
+
+}
+
+
+#message {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 25px;
+    text-align: center;
+    line-height: 1.8;
+    animation: messageReveal 1s ease;
+}
+
+#message h2 {
+    color: #f5d77d;
+    margin: 20px 0;
+    font-size: 22px;
+}
+
+#message h3 {
+    color: #eac66d;
+    margin: 20px 0;
+}
+
+#message p {
+    color: #d0c8b8;
+    margin: 15px 0;
+    font-size: 16px;
+}
+
+@keyframes messageReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#message.hidden {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    #message {
+        padding: 15px;
+    }
+
+    #message h2 {
+        font-size: 19px;
+    }
+
+    #message p {
+        font-size: 14px;
+    }
+}
+
+
+.core-values {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 600px;
+    margin: 30px auto;
+}
+
+.value h3 {
+    color: #D4AF37;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.value p {
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.final-tagline {
+    color: #D4AF37;
+    margin: 25px 0;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+    .core-values {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+html {
+    min-height: 100%;
+    overflow-y: auto;
+}
+
+body {
+    min-height: 100vh;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* NEW YEAR SCREEN SCROLL FIX */
+
+body {
+    display: block;
+    min-height: 100vh;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+#newYearScreen {
+    position: relative;
+    inset: auto;
+
+    width: 100%;
+    min-height: 100vh;
+    height: auto;
+
+    overflow: visible;
+
+    display: none;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+
+    padding: 40px 20px 60px;
+    box-sizing: border-box;
+}
+
+#newYearScreen.active {
+    display: flex;
+}
