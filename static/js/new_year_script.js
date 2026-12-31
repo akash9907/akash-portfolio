@@ -36,13 +36,13 @@ function isMobile() {
 function getSettings() {
     return isMobile()
         ? {
-            launchInterval: 1400,
+            launchInterval: 1200,
             maxRockets: 2,
-            maxParticles: 450,
-            minParticles: 25,
-            maxParticlesPerExplosion: 35,
-            explosionSpeed: 3.5,
-            particleSize: 2
+            maxParticles: 500,
+            minParticles: 35,
+            maxParticlesPerExplosion: 45,
+            explosionSpeed: 4.5,
+            particleSize: 3
         }
         : {
             launchInterval: 700,
@@ -178,7 +178,7 @@ function explode(x, y, color, reduced = false) {
 
     if (isMobile()) {
         particleCount = reduced
-            ? 12
+            ? 16
             : settings.minParticles +
               Math.floor(Math.random() * 11);
     } else {
