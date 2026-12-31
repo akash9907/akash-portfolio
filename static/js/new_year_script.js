@@ -1,9 +1,8 @@
 
 /* =====================================
    NEW YEAR MAGIC 2027
-   Complete JavaScript Engine
+   Optimized Desktop + Mobile Engine
 ===================================== */
-
 
 // =====================================
 // 1. HTML ELEMENTS
@@ -27,7 +26,38 @@ const musicBtn = document.getElementById("musicBtn");
 
 
 // =====================================
-// 2. CANVAS SETUP
+// 2. DEVICE SETTINGS
+// =====================================
+
+function isMobile() {
+    return window.innerWidth <= 600;
+}
+
+function getSettings() {
+    return isMobile()
+        ? {
+            launchInterval: 1400,
+            maxRockets: 2,
+            maxParticles: 450,
+            minParticles: 25,
+            maxParticlesPerExplosion: 35,
+            explosionSpeed: 3.5,
+            particleSize: 2
+        }
+        : {
+            launchInterval: 700,
+            maxRockets: 12,
+            maxParticles: 1800,
+            minParticles: 60,
+            maxParticlesPerExplosion: 120,
+            explosionSpeed: 6,
+            particleSize: 4
+        };
+}
+
+
+// =====================================
+// 3. CANVAS SETUP
 // =====================================
 
 let particles = [];
@@ -44,7 +74,6 @@ function resizeCanvas() {
     canvas.style.height = window.innerHeight + "px";
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
 }
 
 resizeCanvas();
@@ -53,24 +82,21 @@ window.addEventListener("resize", resizeCanvas);
 
 
 // =====================================
-// 3. SCREEN MANAGEMENT
+// 4. SCREEN MANAGEMENT
 // =====================================
 
 function showScreen(screen) {
 
     document.querySelectorAll(".screen").forEach(item => {
-
         item.classList.remove("active");
-
     });
 
     screen.classList.add("active");
-
 }
 
 
 // =====================================
-// 4. ROCKET CLASS
+// 5. FIREWORK COLORS
 // =====================================
 
 const fireworkColors = [
@@ -82,24 +108,36 @@ const fireworkColors = [
 ];
 
 
+// =====================================
+// 6. ROCKET CLASS
+// =====================================
+
 class Rocket {
 
     constructor() {
 
-        this.x = Math.random() * window.innerWidth;
+        const settings = getSettings();
+
+        const width = window.innerWidth;
+
+        // Mobile: avoid extreme screen edges
+        const margin = isMobile() ? width * 0.12 : 0;
+
+        this.x = margin + Math.random() * (width - margin * 2);
 
         this.y = window.innerHeight;
 
-        this.targetY = Math.random() * window.innerHeight * 0.55;
+        this.targetY = window.innerHeight *
+            (isMobile()
+                ? 0.25 + Math.random() * 0.30
+                : 0.15 + Math.random() * 0.40);
 
-        this.speed = 5 + Math.random() * 4;
+        this.speed = 5 + Math.random() * 3;
 
         this.color = fireworkColors[
             Math.floor(Math.random() * fireworkColors.length)
         ];
-
     }
-
 
     update() {
 
@@ -110,44 +148,62 @@ class Rocket {
             explode(this.x, this.y, this.color);
 
             return false;
-
         }
 
         return true;
-
     }
-
 
     draw() {
 
-        ctx.shadowBlur = 15;
-
+        ctx.shadowBlur = isMobile() ? 7 : 15;
         ctx.shadowColor = this.color;
-
         ctx.fillStyle = this.color;
 
         ctx.fillRect(this.x, this.y, 3, 10);
 
         ctx.shadowBlur = 0;
-
     }
-
 }
 
 
 // =====================================
-// 5. FIREWORK EXPLOSION
+// 7. FIREWORK EXPLOSION
 // =====================================
 
-function explode(x, y, color) {
+function explode(x, y, color, reduced = false) {
 
-    const particleCount = 60 + Math.floor(Math.random() * 60);
+    const settings = getSettings();
+
+    let particleCount;
+
+    if (isMobile()) {
+        particleCount = reduced
+            ? 12
+            : settings.minParticles +
+              Math.floor(Math.random() * 11);
+    } else {
+        particleCount = reduced
+            ? 30
+            : settings.minParticles +
+              Math.floor(Math.random() * 61);
+    }
+
+    // Prevent excessive particle accumulation
+    if (particles.length >= settings.maxParticles) {
+        return;
+    }
+
+    particleCount = Math.min(
+        particleCount,
+        settings.maxParticles - particles.length
+    );
 
     for (let i = 0; i < particleCount; i++) {
 
         const angle = Math.random() * Math.PI * 2;
 
-        const speed = Math.random() * 6 + 1;
+        const speed = Math.random() *
+            settings.explosionSpeed + 1;
 
         particles.push({
 
@@ -157,22 +213,19 @@ function explode(x, y, color) {
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
 
-            life: 100,
-            maxLife: 100,
+            life: isMobile() ? 65 : 100,
+            maxLife: isMobile() ? 65 : 100,
 
             color: color,
 
-            size: Math.random() * 3 + 1
-
+            size: Math.random() * settings.particleSize + 1
         });
-
     }
-
 }
 
 
 // =====================================
-// 6. ANIMATION ENGINE
+// 8. ANIMATION ENGINE
 // =====================================
 
 function animate() {
@@ -184,17 +237,15 @@ function animate() {
         window.innerHeight
     );
 
-
     // Update rockets
 
     rockets = rockets.filter(rocket => {
 
-        rocket.update();
+        const alive = rocket.update();
 
         rocket.draw();
 
-        return rocket.y > 0;
-
+        return alive;
     });
 
 
@@ -203,22 +254,18 @@ function animate() {
     particles = particles.filter(particle => {
 
         particle.x += particle.vx;
-
         particle.y += particle.vy;
 
-        particle.vx *= 0.98;
-
-        particle.vy *= 0.98;
+        particle.vx *= isMobile() ? 0.96 : 0.98;
+        particle.vy *= isMobile() ? 0.96 : 0.98;
 
         particle.vy += 0.025;
 
         particle.life--;
 
-
         ctx.globalAlpha = particle.life / particle.maxLife;
 
-        ctx.shadowBlur = 12;
-
+        ctx.shadowBlur = isMobile() ? 4 : 12;
         ctx.shadowColor = particle.color;
 
         ctx.fillStyle = particle.color;
@@ -238,24 +285,19 @@ function animate() {
         ctx.shadowBlur = 0;
 
         return particle.life > 0;
-
     });
-
 
     ctx.globalAlpha = 1;
 
     requestAnimationFrame(animate);
-
 }
 
-
 // Start animation only once
-
 animate();
 
 
 // =====================================
-// 7. CONTINUOUS FIREWORKS LAUNCHER
+// 9. CONTINUOUS FIREWORKS LAUNCHER
 // =====================================
 
 let fireworksInterval = null;
@@ -266,47 +308,58 @@ function startFireworks() {
 
     fireworksInterval = setInterval(() => {
 
-        // Prevent excessive particle accumulation
-        if (rockets.length < 12 && particles.length < 1800) {
+        const settings = getSettings();
+
+        if (
+            rockets.length < settings.maxRockets &&
+            particles.length < settings.maxParticles
+        ) {
 
             rockets.push(new Rocket());
-
         }
 
-    }, 700);
-
+    }, getSettings().launchInterval);
 }
 
 
 // =====================================
-// 8. GRAND CELEBRATION
+// 10. GRAND CELEBRATION
 // =====================================
 
 function grandCelebration() {
 
-    for (let i = 0; i < 35; i++) {
+    const totalExplosions = isMobile() ? 8 : 35;
+    const delay = isMobile() ? 350 : 120;
+
+    for (let i = 0; i < totalExplosions; i++) {
 
         setTimeout(() => {
 
-            const x = Math.random() * window.innerWidth;
+            const margin = isMobile()
+                ? window.innerWidth * 0.15
+                : 0;
 
-            const y = Math.random() * window.innerHeight * 0.65;
+            const x = margin + Math.random() *
+                (window.innerWidth - margin * 2);
+
+            const y = window.innerHeight *
+                (isMobile()
+                    ? 0.20 + Math.random() * 0.30
+                    : Math.random() * 0.65);
 
             const color = fireworkColors[
                 Math.floor(Math.random() * fireworkColors.length)
             ];
 
-            explode(x, y, color);
+            explode(x, y, color, true);
 
-        }, i * 120);
-
+        }, i * delay);
     }
-
 }
 
 
 // =====================================
-// 9. COUNTDOWN SYSTEM
+// 11. COUNTDOWN SYSTEM
 // =====================================
 
 let countdownTimer = null;
@@ -323,7 +376,6 @@ startBtn.addEventListener("click", function() {
 
     countdownNumber.textContent = count;
 
-
     countdownTimer = setInterval(() => {
 
         count--;
@@ -336,33 +388,19 @@ startBtn.addEventListener("click", function() {
 
             void countdownNumber.offsetWidth;
 
-            countdownNumber.style.animation = "countdownPop 0.8s ease";
+            countdownNumber.style.animation =
+                "countdownPop 0.8s ease";
 
-        }
-
-        else {
+        } else {
 
             clearInterval(countdownTimer);
-
             countdownTimer = null;
-
-
-            // Show New Year screen
 
             showScreen(newYearScreen);
 
-
-            // Start continuous fireworks
-
             startFireworks();
 
-
-            // Grand fireworks explosion
-
             grandCelebration();
-
-
-            // Automatic background music
 
             bgMusic.play().then(() => {
 
@@ -373,9 +411,7 @@ startBtn.addEventListener("click", function() {
                 console.log("Music autoplay blocked:", error);
 
                 musicBtn.textContent = "🎵 Play Music";
-
             });
-
         }
 
     }, 1000);
@@ -384,7 +420,7 @@ startBtn.addEventListener("click", function() {
 
 
 // =====================================
-// 10. MUSIC PLAY / PAUSE
+// 12. MUSIC PLAY / PAUSE
 // =====================================
 
 musicBtn.addEventListener("click", async function() {
@@ -397,29 +433,23 @@ musicBtn.addEventListener("click", async function() {
 
             musicBtn.textContent = "⏸ Pause Music";
 
-        }
-
-        catch (error) {
+        } catch (error) {
 
             console.log("Music error:", error);
-
         }
 
-    }
-
-    else {
+    } else {
 
         bgMusic.pause();
 
         musicBtn.textContent = "🎵 Play Music";
-
     }
 
 });
 
 
 // =====================================
-// 11. SECRET SURPRISE MESSAGE
+// 13. SECRET SURPRISE MESSAGE
 // =====================================
 
 surpriseBtn.addEventListener("click", function() {
